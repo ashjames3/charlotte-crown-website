@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import site from '../../data/site.json';
+import { tel } from '../../lib/util';
+---
+<Base title="Join or Renew Your Membership" description="Join or renew your Charlotte Crown Realtist Association membership online.">
+  <PageHero title="Join or Renew Your Membership" subtitle="Complete the form below to join Charlotte Crown or renew your membership." crumbs={[{ label: 'Membership' }, { label: 'Join or Renew' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3" style="margin-bottom:40px">
+        <div class="card"><div class="icon">1</div><h3>Complete the form</h3><p>Fill in your details and choose your membership type below.</p></div>
+        <div class="card"><div class="icon">2</div><h3>Membership review</h3><p>The Membership Committee reviews each application and submits it to the Board of Directors.</p></div>
+        <div class="card"><div class="icon">3</div><h3>Get connected</h3><p>Join us at the monthly business meeting and get listed in the member directory.</p></div>
+      </div>
+      <iframe class="embed-frame" src={site.links.joinForm} title="Charlotte Crown membership form" loading="lazy"></iframe>
+      <p class="center" style="margin-top:20px">Trouble with the form? <a href={site.links.joinForm} target="_blank" rel="noopener">Open it in a new tab</a>, call <a href={tel(site.phone)}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

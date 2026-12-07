@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import about from '../../data/about.json';
+---
+<Base title="Our Mission" description={about.mission}>
+  <PageHero title="Our Mission" subtitle="Democracy in Housing" crumbs={[{ label: 'About' }, { label: 'Our Mission' }]} />
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Who we are</span>
+        <h2>A unified voice for Black families and real estate professionals</h2>
+        <p class="lead">{about.mission}</p>
+        <p>Charlotte Crown is a local board of the National Association of Real Estate Brokers (NAREB), the oldest Black real estate trade association in America, and carries NAREB's commitment to Democracy in Housing to Charlotte and the Carolinas.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="/about/purpose/">Our purpose</a><a class="btn btn-outline" href="/about/executive-board/">Meet the board</a></div>
+      </div>
+      <div class="media reveal"><video src="/video/installation-2025.mp4" poster="/images/gallery/installation-2025-poster.jpg" controls playsinline preload="none"></video></div>
+    </div>
+  </section>
+</Base>

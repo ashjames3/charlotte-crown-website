@@ -1,0 +1,98 @@
+# Netlify builds the site from GitHub. Every commit to the main branch publishes automatically;
+# pull requests get a private preview link first.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Old Squarespace addresses -> new pages, so existing links and Google results keep working.
+[[redirects]]
+  from = "/our-mission"
+  to = "/about/mission/"
+  status = 301
+[[redirects]]
+  from = "/our-purpose"
+  to = "/about/purpose/"
+  status = 301
+[[redirects]]
+  from = "/our-executive-board"
+  to = "/about/executive-board/"
+  status = 301
+[[redirects]]
+  from = "/crown-committees"
+  to = "/about/committees/"
+  status = 301
+[[redirects]]
+  from = "/our-realestateagents"
+  to = "/members/real-estate-agents/"
+  status = 301
+[[redirects]]
+  from = "/our-mortgageloanofficers"
+  to = "/members/mortgage-loan-officers/"
+  status = 301
+[[redirects]]
+  from = "/our-realestateserviceprofessionals"
+  to = "/members/service-professionals/"
+  status = 301
+[[redirects]]
+  from = "/membership-benefits"
+  to = "/membership/benefits/"
+  status = 301
+[[redirects]]
+  from = "/join-or-renew-your-membership"
+  to = "/membership/join/"
+  status = 301
+[[redirects]]
+  from = "/referral-member-portal"
+  to = "/membership/referral-portal/"
+  status = 301
+[[redirects]]
+  from = "/become-a-sponsor-1"
+  to = "/sponsors/become-a-sponsor/"
+  status = 301
+[[redirects]]
+  from = "/our-sponsors-canopymls"
+  to = "/sponsors/canopy-mls/"
+  status = 301
+[[redirects]]
+  from = "/our-sponsors-truist"
+  to = "/sponsors/truist/"
+  status = 301
+[[redirects]]
+  from = "/our-sponsors-firstnationalbank"
+  to = "/sponsors/first-national-bank/"
+  status = 301
+[[redirects]]
+  from = "/our-sponsors-usbank"
+  to = "/sponsors/us-bank/"
+  status = 301
+[[redirects]]
+  from = "/calendar"
+  to = "/events/"
+  status = 301
+[[redirects]]
+  from = "/photo-gallery"
+  to = "/gallery/"
+  status = 301
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact/"
+  status = 301
+[[redirects]]
+  from = "/cart"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

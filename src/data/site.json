@@ -1,0 +1,29 @@
+{
+  "name": "Charlotte Crown Realtist Association",
+  "shortName": "Charlotte Crown",
+  "tagline": "Democracy in Housing",
+  "description": "Charlotte Crown Realtist Association is the Charlotte-area local board of the National Association of Real Estate Brokers (NAREB), empowering Black families, underserved communities, brokers, agents and affiliates across North and South Carolina.",
+  "url": "https://www.charlottecrown.org",
+  "phone": "888-516-6435",
+  "email": "Info@CharlotteCrown.Org",
+  "address": {
+    "street": "400 Gilead Rd, Suite 1875",
+    "city": "Huntersville",
+    "state": "NC",
+    "zip": "28070"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/charlottecrownrealtist/",
+    "facebook": "",
+    "linkedin": "http://www.linkedin.com/in/charlotte-crown-realtist-association-9b1477ba"
+  },
+  "links": {
+    "joinForm": "https://app.asforms.net/api/as/lpz133",
+    "referralPortal": "https://narebmember.zite.so/",
+    "nareb": "https://www.nareb.com/"
+  },
+  "headerButtons": [
+    { "label": "Member Portal", "href": "/membership/referral-portal/", "style": "ghost" },
+    { "label": "Join or Renew", "href": "/membership/join/", "style": "primary" }
+  ]
+}

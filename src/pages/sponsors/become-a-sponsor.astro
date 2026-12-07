@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import SponsorMarquee from '../../components/SponsorMarquee.astro';
+import site from '../../data/site.json';
+import { tel } from '../../lib/util';
+---
+<Base title="Become a Sponsor" description="Sponsor the Charlotte Crown Realtist Association.">
+  <PageHero title="Become a Sponsor" subtitle="Partner with Charlotte Crown and support Democracy in Housing across the Carolinas." crumbs={[{ label: 'Sponsors', href: '/sponsors/' }, { label: 'Become a Sponsor' }]} />
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">Why sponsor</span>
+        <h2>Reach Charlotte's Realtist community</h2>
+        <p class="lead">Sponsors support our monthly business meetings, education, community outreach and signature events.</p>
+        <ul class="prose">
+          <li>Present to members at a monthly business meeting as a lunch sponsor</li>
+          <li>Recognition on our website and at Charlotte Crown events</li>
+          <li>Connect with agents, loan officers and service professionals across the Carolinas</li>
+        </ul>
+        <p>Our Fundraising Committee is the point of contact for sponsorship presentations and packages. Prefer to talk? Call <a href={tel(site.phone)}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Sponsorship inquiry</h3>
+        <form class="form" name="sponsor-inquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="form-name" value="sponsor-inquiry" />
+          <p class="hidden-field"><label>Leave this empty <input name="company-website" /></label></p>
+          <div class="row"><label>Name<input name="name" required autocomplete="name" /></label><label>Organization<input name="organization" required autocomplete="organization" /></label></div>
+          <div class="row"><label>Email<input type="email" name="email" required autocomplete="email" /></label><label>Phone<input type="tel" name="phone" autocomplete="tel" /></label></div>
+          <label>What would you like to sponsor?<select name="interest"><option>Monthly business meeting (lunch sponsor)</option><option>Signature event or gala</option><option>Education / workshops</option><option>Community outreach</option><option>Annual partnership</option><option>Not sure yet</option></select></label>
+          <label>Message<textarea name="message"></textarea></label>
+          <button class="btn btn-primary" type="submit">Send inquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="section tight alt"><div class="wrap"><div class="section-head" style="margin-bottom:24px"><h2>Our current sponsors</h2></div><SponsorMarquee /></div></section>
+</Base>

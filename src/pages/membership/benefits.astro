@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import about from '../../data/about.json';
+---
+<Base title="Member Benefits" description="Benefits of becoming a member of NAREB and Charlotte Crown.">
+  <PageHero title="Member Benefits" subtitle="Benefits of becoming a member of NAREB & Charlotte Crown." crumbs={[{ label: 'Membership' }, { label: 'Member Benefits' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-2">
+        {about.benefits.map((b, i) => (<div class="card reveal"><div class="icon">{String(i + 1).padStart(2, '0')}</div><h3>{b.title}</h3><p>{b.text}</p></div>))}
+      </div>
+    </div>
+  </section>
+  <section class="cta-band"><div class="wrap"><div><h2>Ready to join?</h2><p>Become a member or renew your membership online.</p></div><a class="btn btn-gold" href="/membership/join/">Join or Renew</a></div></section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import committees from '../../data/committees.json';
+---
+<Base title="Crown Committees" description="The working committees of the Charlotte Crown Realtist Association.">
+  <PageHero title="Crown Committees" subtitle="Our committees do the work that moves Charlotte Crown forward. Every member is welcome to serve." crumbs={[{ label: 'About' }, { label: 'Crown Committees' }]} />
+  <section class="section">
+    <div class="wrap" style="max-width:920px">
+      <div class="accordion">
+        {committees.map((c, i) => (
+          <details open={i === 0}>
+            <summary>{c.name}</summary>
+            <div class="acc-body">
+              {c.chair && (<div class="chair">{c.photo && <img src={c.photo} alt={c.chair} loading="lazy" />}<div><strong>{c.chair}</strong><br /><small>{c.chairTitle}</small></div></div>)}
+              <p>{c.description}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="cta-band"><div class="wrap"><div><h2>Join a committee</h2><p>Tell us where you'd like to serve and a board member will follow up.</p></div><a class="btn btn-gold" href="/contact/?topic=Committee%20interest">Submit a request</a></div></section>
+</Base>

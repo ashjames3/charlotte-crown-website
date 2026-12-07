@@ -1,0 +1,20 @@
+{
+  "name": "charlotte-crown-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/check-data.mjs && astro build",
+    "preview": "astro preview",
+    "check:data": "node scripts/check-data.mjs"
+  },
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}

@@ -1,0 +1,14 @@
+---
+interface Props { title: string; subtitle?: string; crumbs?: { label: string; href?: string }[]; image?: string }
+const { title, subtitle, crumbs = [], image = '/images/brand/charlotte-cover.jpg' } = Astro.props;
+---
+<section class="page-hero" style={`background-image:url('${image}')`}>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      {crumbs.map((c) => (<><span>/</span>{c.href ? <a href={c.href}>{c.label}</a> : c.label}</>))}
+    </nav>
+    <h1>{title}</h1>
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+</section>

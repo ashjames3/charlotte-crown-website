@@ -1,0 +1,18 @@
+---
+---
+<div class="newsletter reveal">
+  <div>
+    <span class="eyebrow on-dark">Stay in the loop</span>
+    <h2>Join our mailing list</h2>
+    <p>Be the first to hear about events and activities from Charlotte Crown.</p>
+  </div>
+  <form name="mailing-list" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website">
+    <input type="hidden" name="form-name" value="mailing-list" />
+    <p class="hidden-field"><label>Leave this empty <input name="company-website" /></label></p>
+    <label class="sr-only" for="nl-name">First name</label>
+    <input id="nl-name" type="text" name="first-name" placeholder="First name" autocomplete="given-name" />
+    <label class="sr-only" for="nl-email">Email</label>
+    <input id="nl-email" type="email" name="email" placeholder="Email address" required autocomplete="email" />
+    <button class="btn btn-gold" type="submit">Sign up</button>
+  </form>
+</div>

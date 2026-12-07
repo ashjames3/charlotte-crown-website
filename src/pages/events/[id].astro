@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { render } from 'astro:content';
+import { allEvents, fmt, timeRange } from '../../lib/events';
+
+export async function getStaticPaths() {
+  const events = await allEvents();
+  return events.map((e) => ({ params: { id: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const d = e.data;
+const mapUrl = d.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.venue ? d.venue + ', ' : '') + d.address)}` : '';
+const endMs = (d.end ?? d.start).getTime();
+const ics = (dt: Date) => dt.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const gcal = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(d.title)}&dates=${ics(d.start)}/${ics(d.end ?? d.start)}&location=${encodeURIComponent([d.venue, d.address].filter(Boolean).join(', '))}&details=${encodeURIComponent(d.summary)}`;
+---
+<Base title={d.title} description={d.summary} image={d.image}>
+  <PageHero title={d.title} subtitle={`${fmt.long(d.start)} · ${timeRange(e)}`} crumbs={[{ label: 'Events', href: '/events/' }, { label: d.title }]} />
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <div class="card" style="margin-bottom:28px" data-end={endMs}>
+          <ul class="info-list">
+            <li><span class="ic"><Icon name="calendar" /></span><div><b>{fmt.long(d.start)}</b>{timeRange(e)}</div></li>
+            {d.venue && <li><span class="ic"><Icon name="pin" /></span><div><b>{d.venue}</b>{d.address && <a href={mapUrl} target="_blank" rel="noopener">{d.address}</a>}</div></li>}
+          </ul>
+          <div class="btn-row" style="margin-top:22px">
+            {d.registerUrl && <a class="btn btn-primary register-btn" href={d.registerUrl} target="_blank" rel="noopener">{d.registerLabel ?? 'Register'}</a>}
+            <a class="btn btn-outline register-btn" href={gcal} target="_blank" rel="noopener">Add to Google Calendar</a>
+            <span class="tag past-tag" hidden>This event has passed</span>
+          </div>
+        </div>
+        <div class="prose"><Content /></div>
+      </div>
+      {d.image && <div class="media"><img src={d.image} alt={`${d.title} flyer`} /></div>}
+    </div>
+  </section>
+</Base>

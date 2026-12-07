@@ -1,0 +1,6 @@
+[
+  { "title": "Our Business Meetings", "type": "video", "src": "/video/business-meeting.mp4", "poster": "/images/gallery/business-meeting-poster.jpg" },
+  { "title": "Our 2025 Installation & Day Party", "type": "video", "src": "/video/installation-2025.mp4", "poster": "/images/gallery/installation-2025-poster.jpg" },
+  { "title": "2025 Installation & Day Party program", "type": "image", "src": "/images/gallery/installation-2025-flyer.webp" },
+  { "title": "2026 Holiday Gala & Installation", "type": "image", "src": "/images/events/holiday-gala-2026.png" }
+]

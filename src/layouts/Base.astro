@@ -1,0 +1,187 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import nav from '../data/nav.json';
+import sponsors from '../data/sponsors.json';
+import Icon from '../components/Icon.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { tel } from '../lib/util';
+
+interface Props { title?: string; description?: string; image?: string; hideNewsletter?: boolean }
+const { title, description = site.description, image = '/images/brand/charlotte-cover.jpg', hideNewsletter = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const path = Astro.url.pathname;
+const isActive = (item: any) => item.href === path || (item.children ?? []).some((c: any) => c.href === path);
+const canonical = new URL(path, site.url).href;
+const socials = [
+  { key: 'instagram', url: site.social.instagram, label: 'Instagram' },
+  { key: 'facebook', url: site.social.facebook, label: 'Facebook' },
+  { key: 'linkedin', url: site.social.linkedin, label: 'LinkedIn' },
+].filter((s) => s.url);
+const addr = site.address;
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#0a1a4f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL(image, site.url).href} />
+  <meta property="og:url" content={canonical} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url,
+    logo: new URL('/images/brand/logo.png', site.url).href, email: site.email, telephone: site.phone,
+    address: { '@type': 'PostalAddress', streetAddress: addr.street, addressLocality: addr.city, addressRegion: addr.state, postalCode: addr.zip, addressCountry: 'US' },
+    parentOrganization: { '@type': 'Organization', name: 'National Association of Real Estate Brokers (NAREB)', url: 'https://www.nareb.com/' },
+    sameAs: socials.map((s) => s.url),
+  })} />
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="tb-left">
+        <span class="nareb-badge">A proud local board of <a href={site.links.nareb} target="_blank" rel="noopener"><strong>NAREB</strong></a></span>
+        <a href={tel(site.phone)}>{site.phone}</a>
+        <a class="tb-email" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="tb-right">
+        <div class="social">
+          {socials.map((s) => <a href={s.url} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.key as any} /></a>)}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label={`${site.name} home`}><img src="/images/brand/logo.png" alt={site.name} width="88" height="62" /></a>
+      <nav class="mainnav" id="mainnav" aria-label="Main">
+        <ul>
+          {nav.map((item: any) => (
+            <li>
+              {item.children ? (
+                <>
+                  <button class={`top-link ${isActive(item) ? 'active' : ''}`} aria-expanded="false" type="button">{item.label}<Icon name="caret" class="caret" /></button>
+                  <ul class="dropdown">
+                    {item.children.map((c: any) => <li><a href={c.href} target={c.external ? '_blank' : undefined} rel={c.external ? 'noopener' : undefined}>{c.label}</a></li>)}
+                  </ul>
+                </>
+              ) : (
+                <a class={`top-link ${isActive(item) ? 'active' : ''}`} href={item.href}>{item.label}</a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <div class="mobile-ctas">
+          {site.headerButtons.map((b) => <a class={`btn ${b.style === 'primary' ? 'btn-primary' : 'btn-outline'}`} href={b.href}>{b.label}</a>)}
+        </div>
+      </nav>
+      <div class="header-ctas">
+        {site.headerButtons.map((b) => <a class={`btn btn-sm ${b.style === 'primary' ? 'btn-primary' : 'btn-outline btn-ghost'}`} href={b.href}>{b.label}</a>)}
+      </div>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-controls="mainnav" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="nav-scrim" id="nav-scrim"></div>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  {!hideNewsletter && (
+    <section class="section tight"><div class="wrap"><Newsletter /></div></section>
+  )}
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img class="flogo" src="/images/brand/logo-white.png" alt={site.name} loading="lazy" />
+          <p>{site.name} is the Charlotte-area local board of the National Association of Real Estate Brokers — advocating for Democracy in Housing across North and South Carolina.</p>
+          <div class="social">
+            {socials.map((s) => <a href={s.url} target="_blank" rel="noopener" aria-label={s.label}><Icon name={s.key as any} /></a>)}
+          </div>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="/about/mission/">Our Mission</a></li>
+            <li><a href="/about/executive-board/">Executive Board</a></li>
+            <li><a href="/about/committees/">Crown Committees</a></li>
+            <li><a href="/members/real-estate-agents/">Find a Realtist</a></li>
+            <li><a href="/events/">Events</a></li>
+            <li><a href="/gallery/">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Membership</h4>
+          <ul>
+            <li><a href="/membership/benefits/">Member Benefits</a></li>
+            <li><a href="/membership/join/">Join or Renew</a></li>
+            <li><a href="/membership/referral-portal/">Referral Member Portal</a></li>
+            <li><a href="/sponsors/become-a-sponsor/">Become a Sponsor</a></li>
+            <li><a href="/sponsors/">Our Sponsors</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>{addr.street}<br />{addr.city}, {addr.state} {addr.zip}</li>
+            <li><a href={tel(site.phone)}>{site.phone}</a></li>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href="/contact/">Send us a message →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-sponsors">Our sponsors: {sponsors.map((s) => s.name).join(' · ')}</div>
+      <div class="footer-bottom">
+        <span>© {year} {site.name}. All rights reserved. REALTIST® is a registered mark of NAREB.</span>
+        <span><a href="/privacy/">Privacy Policy</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('site-header')!;
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 10);
+    onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+    const toggle = document.getElementById('menu-toggle')!;
+    const scrim = document.getElementById('nav-scrim')!;
+    const setOpen = (open: boolean) => { document.body.classList.toggle('nav-open', open); toggle.setAttribute('aria-expanded', String(open)); };
+    toggle.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
+    scrim.addEventListener('click', () => setOpen(false));
+    document.querySelectorAll<HTMLButtonElement>('.mainnav button.top-link').forEach((b) => {
+      b.addEventListener('click', () => {
+        const li = b.parentElement!; const open = !li.classList.contains('open');
+        document.querySelectorAll('.mainnav li.open').forEach((x) => x !== li && x.classList.remove('open'));
+        li.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open));
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // Events: decide past/upcoming in the browser so dates stay right without a rebuild.
+    const now = Date.now();
+    document.querySelectorAll<HTMLElement>('[data-end]').forEach((el) => {
+      if (Number(el.dataset.end) < now) {
+        el.classList.add('past');
+        el.querySelector<HTMLElement>('.past-tag')?.removeAttribute('hidden');
+        el.querySelectorAll('.register-btn').forEach((b) => b.remove());
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import gallery from '../data/gallery.json';
+---
+<Base title="Photo & Video Gallery" description="Photos and video from Charlotte Crown business meetings, installations and celebrations.">
+  <PageHero title="Photo & Video Gallery" subtitle="Business meetings, installations and celebrations." crumbs={[{ label: 'Events', href: '/events/' }, { label: 'Gallery' }]} />
+  <section class="section">
+    <div class="wrap gallery-grid">
+      {gallery.map((g) => (
+        <figure class="gallery-item reveal" style="margin:0">
+          {g.type === 'video'
+            ? <video src={g.src} poster={g.poster} controls playsinline preload="none"></video>
+            : <img src={g.src} alt={g.title} loading="lazy" data-lightbox />}
+          <figcaption class="cap">{g.title}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <div class="lightbox" id="lightbox"><img alt="" /></div>
+  <script>
+    const lb = document.getElementById('lightbox')!; const im = lb.querySelector('img')!;
+    document.querySelectorAll<HTMLImageElement>('[data-lightbox]').forEach((i) => i.addEventListener('click', () => { im.src = i.src; im.alt = i.alt; lb.classList.add('open'); }));
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && lb.classList.remove('open'));
+  </script>
+</Base>

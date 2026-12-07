@@ -1,0 +1,22 @@
+---
+import { tel, initials, cleanUrl } from '../lib/util';
+interface Props { p: { name: string; role?: string; company?: string; designation?: string; email?: string; phone?: string; website?: string; photo?: string } }
+const { p } = Astro.props;
+const search = [p.name, p.role, p.company, p.designation].filter(Boolean).join(' ').toLowerCase();
+---
+<article class="card person reveal" data-search={search}>
+  <div class="photo">
+    {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" /> : <div class="ph" aria-hidden="true">{initials(p.name)}</div>}
+  </div>
+  <div class="body">
+    {p.role && <span class="role">{p.role}</span>}
+    <h3>{p.name}</h3>
+    {p.company && <span class="company">{p.company}</span>}
+    {p.designation && <span class="desig">{p.designation}</span>}
+    <div class="contact">
+      {p.phone && <a href={tel(p.phone)}>{p.phone}</a>}
+      {p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}
+      {p.website && <a href={p.website} target="_blank" rel="noopener">{cleanUrl(p.website)}</a>}
+    </div>
+  </div>
+</article>

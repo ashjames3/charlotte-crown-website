@@ -1,0 +1,13 @@
+---
+import sponsors from '../data/sponsors.json';
+const loop = [...sponsors, ...sponsors];
+---
+<div class="marquee" aria-label="Our sponsors">
+  <div class="marquee-track">
+    {loop.map((s, i) => (
+      <a href={s.body.length ? `/sponsors/${s.slug}/` : s.website} aria-hidden={i >= sponsors.length ? 'true' : undefined} tabindex={i >= sponsors.length ? -1 : undefined} target={s.body.length ? undefined : '_blank'} rel="noopener">
+        {s.logo ? <img src={s.logo} alt={s.name} loading="lazy" /> : <span>{s.name}</span>}
+      </a>
+    ))}
+  </div>
+</div>

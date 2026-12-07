@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import EventRow from '../../components/EventRow.astro';
+import { allEvents } from '../../lib/events';
+const events = await allEvents();
+const newestFirst = [...events].reverse();
+---
+<Base title="Events Calendar" description="Upcoming Charlotte Crown Realtist Association events, business meetings and galas.">
+  <PageHero title="Events Calendar" subtitle="Business meetings, education, community outreach and celebrations." crumbs={[{ label: 'Events' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title-bar"><div><span class="eyebrow">Upcoming</span><h2>Upcoming events</h2></div></div>
+      <div class="event-list" id="upcoming">{events.map((e) => <EventRow e={e} />)}</div>
+      <div class="empty-note" id="upcoming-empty" hidden><p><strong>New events are on the way.</strong> Join our mailing list below to be the first to know.</p></div>
+    </div>
+  </section>
+  <section class="section alt" id="past-section">
+    <div class="wrap">
+      <div class="section-title-bar"><div><span class="eyebrow">Recent</span><h2>Past events</h2></div><a class="link-arrow" href="/gallery/">See the gallery</a></div>
+      <div class="event-list" id="past">{newestFirst.map((e) => <EventRow e={e} />)}</div>
+    </div>
+  </section>
+  <script>
+    const now = Date.now();
+    document.querySelectorAll<HTMLElement>('#upcoming .event-row').forEach((r) => { if (Number(r.dataset.end) < now) r.remove(); });
+    document.querySelectorAll<HTMLElement>('#past .event-row').forEach((r) => { if (Number(r.dataset.end) >= now) r.remove(); });
+    if (!document.querySelector('#upcoming .event-row')) document.getElementById('upcoming-empty')!.hidden = false;
+    if (!document.querySelector('#past .event-row')) document.getElementById('past-section')!.remove();
+  </script>
+</Base>

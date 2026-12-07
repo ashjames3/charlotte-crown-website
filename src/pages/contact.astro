@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import { tel } from '../lib/util';
+const a = site.address;
+const full = `${a.street}, ${a.city}, ${a.state} ${a.zip}`;
+---
+<Base title="Contact Us" description={`Contact the Charlotte Crown Realtist Association: ${site.phone}, ${site.email}.`}>
+  <PageHero title="Contact Us" subtitle="Questions about membership, events or sponsorship? We'd love to hear from you." crumbs={[{ label: 'Contact' }]} />
+  <section class="section">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <ul class="info-list" style="margin-bottom:32px">
+          <li><span class="ic"><Icon name="pin" /></span><div><b>Location</b><a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(full)}`} target="_blank" rel="noopener">{a.street}<br />{a.city}, {a.state} {a.zip}</a></div></li>
+          <li><span class="ic"><Icon name="phone" /></span><div><b>Phone</b><a href={tel(site.phone)}>{site.phone}</a></div></li>
+          <li><span class="ic"><Icon name="mail" /></span><div><b>Email</b><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
+        </ul>
+        <iframe class="map" loading="lazy" title="Map" src={`https://maps.google.com/maps?q=${encodeURIComponent(full)}&output=embed`}></iframe>
+      </div>
+      <div class="card">
+        <h3>Send us a message</h3>
+        <form class="form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="hidden-field"><label>Leave this empty <input name="company-website" /></label></p>
+          <div class="row"><label>Name<input name="name" required autocomplete="name" /></label><label>Email<input type="email" name="email" required autocomplete="email" /></label></div>
+          <div class="row"><label>Phone<input type="tel" name="phone" autocomplete="tel" /></label>
+            <label>Topic<select name="topic" id="topic"><option>General question</option><option>Membership</option><option>Events</option><option>Sponsorship</option><option>Committee interest</option><option>Find a Realtist</option></select></label></div>
+          <label>Message<textarea name="message" required></textarea></label>
+          <button class="btn btn-primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    const t = new URLSearchParams(location.search).get('topic');
+    const sel = document.getElementById('topic') as HTMLSelectElement;
+    if (t && [...sel.options].some((o) => o.value === t)) sel.value = t;
+  </script>
+</Base>

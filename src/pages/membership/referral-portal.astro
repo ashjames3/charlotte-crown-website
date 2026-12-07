@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import site from '../../data/site.json';
+---
+<Base title="Referral Member Portal" description="The NAREB Realtist referral member portal.">
+  <PageHero title="Referral Member Portal" subtitle="Connect with Realtists nationwide and send and receive referrals." crumbs={[{ label: 'Membership' }, { label: 'Referral Member Portal' }]} />
+  <section class="section">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Members only</span>
+        <h2>Grow your business through the Realtist network</h2>
+        <p class="lead">Use the NAREB member portal to find Realtists across the country and grow your referral business.</p>
+        <a class="btn btn-primary" href={site.links.referralPortal} target="_blank" rel="noopener">Open the member portal</a>
+      </div>
+      <div class="media reveal"><a href={site.links.referralPortal} target="_blank" rel="noopener"><img src="/images/brand/referral-portal.png" alt="NAREB referral member portal" /></a></div>
+    </div>
+  </section>
+</Base>

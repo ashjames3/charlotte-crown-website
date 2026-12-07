@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import about from '../../data/about.json';
+---
+<Base title="Our Purpose" description="The eight purposes of the Charlotte Crown Realtist Association.">
+  <PageHero title="Our Purpose" subtitle="Why Charlotte Crown exists, and the standards every Realtist® member upholds." crumbs={[{ label: 'About' }, { label: 'Our Purpose' }]} />
+  <section class="section">
+    <div class="wrap" style="max-width:900px">
+      <ol class="numbered">{about.purpose.map((p) => <li class="reveal">{p}</li>)}</ol>
+    </div>
+  </section>
+</Base>

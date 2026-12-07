@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import board from '../../data/board.json';
+---
+<Base title="Executive Board" description="Meet the Charlotte Crown Realtist Association executive board.">
+  <PageHero title="Meet the Executive Board" subtitle="The volunteer leaders guiding Charlotte Crown." crumbs={[{ label: 'About' }, { label: 'Executive Board' }]} />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid grid-3">{board.map((p) => <PersonCard p={p} />)}</div>
+    </div>
+  </section>
+  <section class="cta-band"><div class="wrap"><div><h2>Ready to get involved?</h2><p>Serve on a committee and help shape Charlotte Crown.</p></div><a class="btn btn-gold" href="/about/committees/">Explore committees</a></div></section>
+</Base>

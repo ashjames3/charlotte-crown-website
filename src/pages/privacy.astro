@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import site from '../data/site.json';
+---
+<Base title="Privacy Policy" hideNewsletter>
+  <PageHero title="Privacy Policy" crumbs={[{ label: 'Privacy Policy' }]} />
+  <section class="section">
+    <div class="wrap prose">
+      <p>{site.name} collects the information you choose to send us through the forms on this website — such as your name, email, phone number and message — so that we can respond to you, send you the mailing-list updates you request, and process membership and sponsorship inquiries.</p>
+      <p>We do not sell your information. Form submissions are stored by our website host, Netlify, and are seen only by Charlotte Crown volunteers who need them to respond. Membership applications and event ticketing are handled by third-party services linked from this site, and their own privacy policies apply.</p>
+      <p>To unsubscribe from our mailing list or ask us to delete your information, email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>

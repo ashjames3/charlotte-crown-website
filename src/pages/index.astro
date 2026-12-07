@@ -1,0 +1,284 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import EventRow from '../components/EventRow.astro';
+import SponsorMarquee from '../components/SponsorMarquee.astro';
+import site from '../data/site.json';
+import about from '../data/about.json';
+import board from '../data/board.json';
+import faq from '../data/faq.json';
+import testimonials from '../data/testimonials.json';
+import agents from '../data/agents.json';
+import los from '../data/loan-officers.json';
+import pros from '../data/service-pros.json';
+import committees from '../data/committees.json';
+import { allEvents, fmt, timeRange } from '../lib/events';
+
+const events = await allEvents();
+const featured = [...events].reverse()[0];
+const eventData = events.map((e) => ({
+  title: e.data.title, url: `/events/${e.id}/`, start: e.data.start.getTime(), end: (e.data.end ?? e.data.start).getTime(),
+  when: `${fmt.long(e.data.start)} · ${timeRange(e)}`, where: e.data.venue ?? '', register: e.data.registerUrl ?? '', registerLabel: e.data.registerLabel ?? 'Register',
+}));
+const memberCount = new Set([...agents, ...los, ...pros].map((p) => p.name)).size;
+const benefitsPreview = about.benefits.slice(0, 6);
+---
+<Base>
+  <section class="hero" id="hero" aria-roledescription="carousel">
+    <div class="hero-slide is-active">
+      <div class="bg" style="background-image:url('/images/brand/charlotte-cover.jpg')"></div>
+      <div class="wrap inner">
+        <div>
+          <h1><span class="serif">Welcome to</span>Charlotte Crown Realtist® Association</h1>
+          <p>Advocates for Democracy in Housing — empowering Black families, underserved communities, brokers, agents and affiliates across North and South Carolina.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="/membership/join/">Join or Renew</a>
+            <a class="btn btn-light" href="/events/">Upcoming Events</a>
+          </div>
+        </div>
+        <div class="glass-card">
+          <span class="eyebrow on-dark">Charlotte Crown at a glance</span>
+          <ul style="margin:0;padding-left:1.1em">
+            <li>{Math.floor(memberCount / 10) * 10}+ member professionals</li>
+            <li>{committees.length} working committees</li>
+            <li>Local board of NAREB, the oldest Black real estate trade association in America</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    {featured && (
+      <div class="hero-slide" id="featured-slide" data-featured-end={(featured.data.end ?? featured.data.start).getTime()}>
+        <div class="bg" style="background-image:url('/images/brand/charlotte-cover.jpg')"></div>
+        <div class="wrap inner">
+          <div>
+            <h2><span class="serif" id="featured-label">Featured event</span>{featured.data.title}</h2>
+            <p>{fmt.long(featured.data.start)} · {timeRange(featured)}{featured.data.venue && <> · {featured.data.venue}</>}</p>
+            <p>{featured.data.summary}</p>
+            <div class="btn-row">
+              <a class="btn btn-gold" href={`/events/${featured.id}/`}>Event details</a>
+              <a class="btn btn-light" href="/events/">All events</a>
+            </div>
+          </div>
+          {featured.data.image && <img class="flyer" src={featured.data.image} alt={`${featured.data.title} flyer`} />}
+        </div>
+      </div>
+    )}
+    <div class="hero-slide">
+      <div class="bg" style="background-image:url('/images/gallery/business-meeting-poster.jpg')"></div>
+      <div class="wrap inner">
+        <div>
+          <h2><span class="serif">Find a Realtist®</span>Work with Charlotte Crown professionals</h2>
+          <p>Search our directory of real estate agents, mortgage loan officers and service professionals — all members committed to the NAREB Code of Professional Responsibility.</p>
+          <div class="btn-row">
+            <a class="btn btn-gold" href="/members/real-estate-agents/">Search the directory</a>
+            <a class="btn btn-light" href="/membership/benefits/">Why become a member</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-arrows"><button class="prev" aria-label="Previous slide">‹</button><button class="next" aria-label="Next slide">›</button></div>
+    <div class="hero-dots" role="tablist"></div>
+    <svg class="hero-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 360 0 720 60 1080 30 S 1440 20 1440 20 V60 H0Z" fill="#fff"/></svg>
+  </section>
+
+  <section class="tagstrip">
+    <div class="wrap">
+      <strong>Advocates for Democracy in Housing</strong>
+      <img class="mark" src="/images/brand/logo-mark.png" alt="" />
+      <strong>A proud local board of NAREB</strong>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Join Charlotte Crown</span>
+        <h2>One unified voice for Charlotte real estate</h2>
+        <p class="lead">{about.mission}</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="/membership/join/">Join or Renew</a>
+          <a class="btn btn-outline" href="/about/mission/">Learn more</a>
+        </div>
+      </div>
+      <div class="media reveal">
+        <video src="/video/business-meeting.mp4" poster="/images/gallery/business-meeting-poster.jpg" muted loop playsinline autoplay preload="none" aria-label="Charlotte Crown business meeting"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="next-event" id="next-event" hidden>
+    <div class="wrap">
+      <div class="cal-icon"><Icon name="calendar" /></div>
+      <div>
+        <div class="ne-label">Next on the calendar</div>
+        <h3><a id="ne-title" href="#"></a></h3>
+        <div class="ne-meta" id="ne-meta"></div>
+      </div>
+      <div class="countdown" aria-live="off">
+        <div><b id="cd-d">0</b><span>Days</span></div>
+        <div><b id="cd-h">0</b><span>Hrs</span></div>
+        <div><b id="cd-m">0</b><span>Min</span></div>
+        <div><b id="cd-s">0</b><span>Sec</span></div>
+      </div>
+      <a class="btn btn-primary btn-sm" id="ne-btn" href="#" target="_blank" rel="noopener">Register</a>
+    </div>
+  </section>
+
+  <section class="section dark tight">
+    <div class="wrap stats">
+      <div class="stat"><b data-count={agents.length}>{agents.length}</b><span>Real estate agents</span></div>
+      <div class="stat"><b data-count={los.length}>{los.length}</b><span>Loan officers</span></div>
+      <div class="stat"><b data-count={pros.length}>{pros.length}</b><span>Service pros</span></div>
+      <div class="stat"><b data-count={committees.length}>{committees.length}</b><span>Committees</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title-bar">
+        <div><span class="eyebrow">Events</span><h2>Don't miss these events</h2></div>
+        <a class="link-arrow" href="/events/">View the full calendar</a>
+      </div>
+      <div class="event-list" id="home-events">
+        {events.map((e) => <EventRow e={e} />)}
+      </div>
+      <div class="empty-note" id="home-events-empty" hidden>
+        <p><strong>New events are on the way.</strong> Join the mailing list below and follow us on Instagram to hear first.</p>
+        <a class="link-arrow" href="/events/">See recent events</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Membership</span>
+        <h2>Benefits of becoming a member of NAREB &amp; Charlotte Crown</h2>
+        <p class="lead">Membership connects you to advocacy, business opportunities and a national network working for Democracy in Housing.</p>
+      </div>
+      <div class="grid grid-3">
+        {benefitsPreview.map((b, i) => (
+          <div class="card reveal"><div class="icon">{String(i + 1).padStart(2, '0')}</div><h3>{b.title}</h3><p>{b.text}</p></div>
+        ))}
+      </div>
+      <div class="center" style="margin-top:36px"><a class="btn btn-primary" href="/membership/benefits/">See all member benefits</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-title-bar">
+        <div><span class="eyebrow">Leadership</span><h2>Meet the executive board</h2></div>
+        <a class="link-arrow" href="/about/executive-board/">Full board &amp; contact details</a>
+      </div>
+      <div class="grid grid-4">
+        {board.slice(0, 4).map((p) => (
+          <a class="card person reveal" href="/about/executive-board/" style="color:inherit;text-decoration:none">
+            <div class="photo"><img src={p.photo} alt={p.name} loading="lazy" /></div>
+            <div class="body"><span class="role">{p.role}</span><h3>{p.name}</h3><span class="company">{p.company}</span></div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="eyebrow">Find a Realtist®</span>
+        <h2>Looking for a trusted real estate professional?</h2>
+        <p class="lead">Search Charlotte Crown's member directory by name, company or specialty.</p>
+        <form action="/members/real-estate-agents/" method="get" class="search" style="max-width:none;margin-bottom:18px">
+          <Icon name="search" />
+          <label class="sr-only" for="home-q">Search members</label>
+          <input id="home-q" type="search" name="q" placeholder="Search agents by name or company" />
+        </form>
+        <div class="btn-row">
+          <a class="btn btn-outline btn-sm" href="/members/real-estate-agents/">Agents</a>
+          <a class="btn btn-outline btn-sm" href="/members/mortgage-loan-officers/">Loan officers</a>
+          <a class="btn btn-outline btn-sm" href="/members/service-professionals/">Service pros</a>
+        </div>
+      </div>
+      <div class="media reveal">
+        <img src="/images/brand/referral-agent.png" alt="Realtist referral network" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  {testimonials.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Member voices</span><h2>What our members say</h2></div>
+        <div class="grid grid-2">
+          {testimonials.map((t: any) => (<div class="card reveal"><p class="quote">“{t.quote}”</p><div class="quote-by">— {t.name}</div></div>))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap" style="max-width:900px">
+      <div class="section-head"><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="accordion">
+        {faq.map((f) => (<details><summary>{f.q}</summary><div class="acc-body"><p>{f.a}</p></div></details>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight alt">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:24px"><span class="eyebrow">Sponsors</span><h2>Thank you to our sponsors</h2></div>
+      <SponsorMarquee />
+      <div class="center" style="margin-top:24px"><a class="link-arrow" href="/sponsors/become-a-sponsor/">Become a sponsor</a></div>
+    </div>
+  </section>
+
+  <script type="application/json" id="events-data" set:html={JSON.stringify(eventData)} />
+  <script>
+    // Hero slider
+    const hero = document.getElementById('hero')!;
+    const slides = [...hero.querySelectorAll<HTMLElement>('.hero-slide')];
+    const dots = hero.querySelector('.hero-dots')!;
+    let i = 0; let timer: number | undefined;
+    slides.forEach((_, n) => { const b = document.createElement('button'); b.setAttribute('aria-label', `Slide ${n + 1}`); b.addEventListener('click', () => go(n, true)); dots.appendChild(b); });
+    function go(n: number, user = false) {
+      slides[i].classList.remove('is-active'); dots.children[i].classList.remove('is-active');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); dots.children[i].classList.add('is-active');
+      if (user) start();
+    }
+    function start() { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => go(i + 1), 7000); }
+    dots.children[0].classList.add('is-active');
+    hero.querySelector('.prev')!.addEventListener('click', () => go(i - 1, true));
+    hero.querySelector('.next')!.addEventListener('click', () => go(i + 1, true));
+    hero.addEventListener('mouseenter', () => clearInterval(timer));
+    hero.addEventListener('mouseleave', start);
+    start();
+
+    const fs = document.getElementById('featured-slide');
+    if (fs && Number(fs.dataset.featuredEnd) < Date.now()) document.getElementById('featured-label')!.textContent = 'Recent event';
+
+    // Upcoming events + "next on the calendar" countdown, decided in the browser.
+    type Ev = { title: string; url: string; start: number; end: number; when: string; where: string; register: string; registerLabel: string };
+    const events: Ev[] = JSON.parse(document.getElementById('events-data')!.textContent || '[]');
+    const now = Date.now();
+    const rows = [...document.querySelectorAll<HTMLElement>('#home-events .event-row')];
+    rows.forEach((r) => { if (Number(r.dataset.end) < now) r.remove(); });
+    if (!document.querySelector('#home-events .event-row')) document.getElementById('home-events-empty')!.hidden = false;
+
+    const next = events.find((e) => e.end >= now);
+    if (next) {
+      const box = document.getElementById('next-event')!; box.hidden = false;
+      const t = document.getElementById('ne-title') as HTMLAnchorElement; t.textContent = next.title; t.href = next.url;
+      document.getElementById('ne-meta')!.textContent = [next.when, next.where].filter(Boolean).join(' · ');
+      const btn = document.getElementById('ne-btn') as HTMLAnchorElement;
+      if (next.register) { btn.href = next.register; btn.textContent = next.registerLabel; } else { btn.href = next.url; btn.textContent = 'Details'; btn.removeAttribute('target'); }
+      const set = (id: string, v: number) => (document.getElementById(id)!.textContent = String(v));
+      const tick = () => {
+        const ms = Math.max(0, next.start - Date.now());
+        set('cd-d', Math.floor(ms / 864e5)); set('cd-h', Math.floor(ms / 36e5) % 24); set('cd-m', Math.floor(ms / 6e4) % 60); set('cd-s', Math.floor(ms / 1e3) % 60);
+      };
+      tick(); setInterval(tick, 1000);
+    }
+  </script>
+</Base>

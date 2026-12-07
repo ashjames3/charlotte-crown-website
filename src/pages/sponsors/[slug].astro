@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import sponsors from '../../data/sponsors.json';
+export function getStaticPaths() {
+  return sponsors.filter((s) => s.body.length).map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+---
+<Base title={`Our Sponsors – ${s.name}`} description={s.body[0]}>
+  <PageHero title={s.name} subtitle="Charlotte Crown sponsor" crumbs={[{ label: 'Sponsors', href: '/sponsors/' }, { label: s.name }]} />
+  <section class="section">
+    <div class="wrap sponsor-card">
+      <div class="logo">{s.logo ? <img src={s.logo} alt={s.name} /> : <span class="txt">{s.name}</span>}</div>
+      <div class="prose">
+        {s.headline && <h2 style="margin-top:0">{s.headline}</h2>}
+        {s.body.map((p) => <p>{p}</p>)}
+        <a class="btn btn-primary" href={s.website} target="_blank" rel="noopener">{s.cta}</a>
+      </div>
+    </div>
+  </section>
+</Base>

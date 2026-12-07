@@ -1,0 +1,18 @@
+---
+import { fmt, timeRange, type EventEntry } from '../lib/events';
+interface Props { e: EventEntry }
+const { e } = Astro.props;
+const endMs = (e.data.end ?? e.data.start).getTime();
+---
+<article class="event-row reveal" data-end={endMs}>
+  <div class="date-block"><span class="m">{fmt.month(e.data.start)}</span><span class="d">{fmt.day(e.data.start)}</span></div>
+  <div>
+    <h3><a href={`/events/${e.id}/`}>{e.data.title}</a><span class="tag past-tag" hidden>Past event</span></h3>
+    <div class="meta">{fmt.long(e.data.start)} · {timeRange(e)}{e.data.venue && <> · {e.data.venue}</>}</div>
+    <p>{e.data.summary}</p>
+  </div>
+  <div class="actions">
+    <a class="btn btn-outline btn-sm" href={`/events/${e.id}/`}>View details</a>
+    {e.data.registerUrl && <a class="btn btn-primary btn-sm register-btn" href={e.data.registerUrl} target="_blank" rel="noopener">{e.data.registerLabel ?? 'Register'}</a>}
+  </div>
+</article>
