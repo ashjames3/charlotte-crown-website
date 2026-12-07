@@ -2,9 +2,10 @@
 
 Live site: https://charlotte-crown.netlify.app (Netlify project `charlotte-crown`).
 
-Every change to the website is made **here on GitHub**. When a change is saved (committed) to the
-`main` branch, Netlify rebuilds the site and it is live in about a minute. There is no separate
-website editor to log in to.
+Every change to the website is made **here on GitHub**, through a **pull request**. The `main`
+branch is protected: nobody can save straight to it. Each change gets a private preview link first,
+and when it is merged into `main` Netlify rebuilds the site and it is live in about a minute. There
+is no separate website editor to log in to.
 
 If a change has a mistake in it (a missing comma, a photo that isn't uploaded), the build stops
 and the live site **stays on the last good version**. Netlify's deploy log says what to fix.
@@ -16,12 +17,18 @@ and the live site **stays on the last good version**. Netlify's deploy log says 
 1. Open the file you want to change (table below).
 2. Click the **pencil icon** (Edit this file) at the top right of the file.
 3. Make the change.
-4. Click **Commit changes…**, write a short note like "Add January meeting", and commit.
-5. Wait about a minute and refresh the website.
+4. Click **Commit changes…**, write a short note like "Add January meeting". GitHub picks
+   **"Create a new branch for this commit and start a pull request"** for you. Click **Propose changes**,
+   then **Create pull request**.
+5. In about a minute Netlify adds a comment with a **Deploy Preview** link. Open it and check the change.
+6. If it looks right, click **Merge pull request → Confirm merge**. The live site updates about a
+   minute later.
 
-> Want someone to check it first? When you commit, choose **"Create a new branch… and start a
-> pull request"**. Netlify posts a private **Deploy Preview** link on the pull request so you can
-> see the change before it goes live. Click **Merge** when it looks right.
+> Need another fix on the same change? Edit the file again **on that same branch** (switch to it with
+> the branch menu at the top left). The pull request and its preview update automatically.
+>
+> If the preview shows a red ✗ "Deploy failed", open **Details** to see the reason (usually a missing
+> comma or photo). Nothing reaches the live site until the pull request is merged.
 
 ---
 
