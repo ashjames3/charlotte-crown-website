@@ -1,29 +1,116 @@
 [
-  { "label": "Home", "href": "/" },
-  { "label": "About", "children": [
-    { "label": "Our Mission", "href": "/about/mission/" },
-    { "label": "Our Purpose", "href": "/about/purpose/" },
-    { "label": "Executive Board", "href": "/about/executive-board/" },
-    { "label": "Crown Committees", "href": "/about/committees/" },
-    { "label": "NAREB", "href": "https://www.nareb.com/", "external": true }
-  ]},
-  { "label": "Our Members", "children": [
-    { "label": "Real Estate Agents", "href": "/members/real-estate-agents/" },
-    { "label": "Mortgage Loan Officers", "href": "/members/mortgage-loan-officers/" },
-    { "label": "Service Professionals", "href": "/members/service-professionals/" }
-  ]},
-  { "label": "Membership", "children": [
-    { "label": "Member Benefits", "href": "/membership/benefits/" },
-    { "label": "Join or Renew", "href": "/membership/join/" },
-    { "label": "Referral Member Portal", "href": "/membership/referral-portal/" }
-  ]},
-  { "label": "Events", "children": [
-    { "label": "Events Calendar", "href": "/events/" },
-    { "label": "Photo & Video Gallery", "href": "/gallery/" }
-  ]},
-  { "label": "Sponsors", "children": [
-    { "label": "Become a Sponsor", "href": "/sponsors/become-a-sponsor/" },
-    { "label": "Our Sponsors", "href": "/sponsors/" }
-  ]},
-  { "label": "Contact", "href": "/contact/" }
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "About",
+    "children": [
+      {
+        "label": "Our Mission",
+        "href": "/about/mission/"
+      },
+      {
+        "label": "Our Purpose",
+        "href": "/about/purpose/"
+      },
+      {
+        "label": "Executive Board",
+        "href": "/about/executive-board/"
+      },
+      {
+        "label": "Crown Committees",
+        "href": "/about/committees/"
+      },
+      {
+        "label": "NAREB",
+        "href": "https://www.nareb.com/",
+        "external": true
+      }
+    ]
+  },
+  {
+    "label": "Our Members",
+    "children": [
+      {
+        "label": "All Members",
+        "href": "/members/"
+      },
+      {
+        "label": "Real Estate Agents & Brokers",
+        "href": "/members/?type=real-estate"
+      },
+      {
+        "label": "Mortgage Lenders & Brokers",
+        "href": "/members/?type=mortgage"
+      },
+      {
+        "label": "Service Professionals",
+        "href": "/members/?type=service"
+      },
+      {
+        "label": "Attorneys",
+        "href": "/members/?type=attorney"
+      },
+      {
+        "label": "Contractors",
+        "href": "/members/?type=contractor"
+      },
+      {
+        "label": "Insurance",
+        "href": "/members/?type=insurance"
+      },
+      {
+        "label": "Title & Investors",
+        "href": "/members/?type=title-investor"
+      }
+    ]
+  },
+  {
+    "label": "Membership",
+    "children": [
+      {
+        "label": "Member Benefits",
+        "href": "/membership/benefits/"
+      },
+      {
+        "label": "Join or Renew",
+        "href": "/membership/join/"
+      },
+      {
+        "label": "Referral Member Portal",
+        "href": "/membership/referral-portal/"
+      }
+    ]
+  },
+  {
+    "label": "Events",
+    "children": [
+      {
+        "label": "Events Calendar",
+        "href": "/events/"
+      },
+      {
+        "label": "Photo & Video Gallery",
+        "href": "/gallery/"
+      }
+    ]
+  },
+  {
+    "label": "Sponsors",
+    "children": [
+      {
+        "label": "Become a Sponsor",
+        "href": "/sponsors/become-a-sponsor/"
+      },
+      {
+        "label": "Our Sponsors",
+        "href": "/sponsors/"
+      }
+    ]
+  },
+  {
+    "label": "Contact",
+    "href": "/contact/"
+  }
 ]

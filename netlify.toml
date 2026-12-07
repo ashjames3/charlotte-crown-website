@@ -26,15 +26,27 @@
   status = 301
 [[redirects]]
   from = "/our-realestateagents"
-  to = "/members/real-estate-agents/"
+  to = "/members/?type=real-estate"
   status = 301
 [[redirects]]
   from = "/our-mortgageloanofficers"
-  to = "/members/mortgage-loan-officers/"
+  to = "/members/?type=mortgage"
   status = 301
 [[redirects]]
   from = "/our-realestateserviceprofessionals"
-  to = "/members/service-professionals/"
+  to = "/members/?type=service"
+  status = 301
+[[redirects]]
+  from = "/members/real-estate-agents/*"
+  to = "/members/?type=real-estate"
+  status = 301
+[[redirects]]
+  from = "/members/mortgage-loan-officers/*"
+  to = "/members/?type=mortgage"
+  status = 301
+[[redirects]]
+  from = "/members/service-professionals/*"
+  to = "/members/?type=service"
   status = 301
 [[redirects]]
   from = "/membership-benefits"

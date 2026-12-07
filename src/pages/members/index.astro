@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PersonCard from '../../components/PersonCard.astro';
+import Icon from '../../components/Icon.astro';
+import members from '../../data/members.json';
+import categories from '../../data/member-categories.json';
+
+const groups = categories
+  .map((c) => ({ ...c, people: members.filter((m) => m.categories.includes(c.id)) }))
+  .filter((g) => g.people.length > 0);
+---
+<Base title="Our Members" description={`Find a Realtist®: ${members.length} Charlotte Crown members — real estate agents and brokers, mortgage lenders, attorneys, contractors, insurance, title and investors, and service professionals.`}>
+  <PageHero title="Our Members" subtitle={`${members.length} Charlotte Crown members, committed to the NAREB Code of Professional Responsibility. Search by name or company, or browse by profession.`} crumbs={[{ label: 'Our Members' }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="member-filters" id="member-filters">
+        <label class="search">
+          <span class="sr-only">Search members</span>
+          <Icon name="search" />
+          <input type="search" id="member-search" placeholder="Search by name, company or specialty" autocomplete="off" />
+        </label>
+        <div class="chips" role="tablist" aria-label="Filter by profession">
+          <button type="button" class="chip is-active" data-type="all" role="tab" aria-selected="true">All <span>{members.length}</span></button>
+          {groups.map((g) => <button type="button" class="chip" data-type={g.id} role="tab" aria-selected="false">{g.short} <span>{g.people.length}</span></button>)}
+        </div>
+      </div>
+
+      {groups.map((g) => (
+        <section class="member-group" id={g.id} data-group={g.id}>
+          <div class="group-head">
+            <h2>{g.label} <span class="count" data-count>{g.people.length}</span></h2>
+            <p>{g.blurb}</p>
+          </div>
+          <div class="grid grid-3">
+            {g.people.map((p) => <PersonCard p={p} compact />)}
+          </div>
+        </section>
+      ))}
+      <p class="empty-note" id="member-empty" hidden>No one matches that search. Try a last name or company.</p>
+    </div>
+  </section>
+
+  <section class="cta-band"><div class="wrap"><div><h2>Want to be listed here?</h2><p>The member directory is a benefit of Charlotte Crown membership.</p></div><a class="btn btn-gold" href="/membership/join/">Join or Renew</a></div></section>
+
+  <script>
+    const input = document.getElementById('member-search') as HTMLInputElement;
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip')];
+    const groups = [...document.querySelectorAll<HTMLElement>('.member-group')];
+    const empty = document.getElementById('member-empty')!;
+    let type = 'all';
+
+    function run() {
+      const q = input.value.trim().toLowerCase();
+      let any = false;
+      groups.forEach((g) => {
+        const inType = type === 'all' || g.dataset.group === type;
+        let shown = 0;
+        g.querySelectorAll<HTMLElement>('.person').forEach((c) => {
+          const ok = inType && (!q || (c.dataset.search ?? '').includes(q));
+          c.hidden = !ok; if (ok) shown++;
+        });
+        g.hidden = shown === 0;
+        g.querySelector('[data-count]')!.textContent = String(shown);
+        if (shown) any = true;
+      });
+      empty.hidden = any;
+    }
+    function setType(t: string, push = true) {
+      type = chips.some((c) => c.dataset.type === t) ? t : 'all';
+      chips.forEach((c) => { const on = c.dataset.type === type; c.classList.toggle('is-active', on); c.setAttribute('aria-selected', String(on)); });
+      if (push) {
+        const u = new URL(location.href);
+        if (type === 'all') u.searchParams.delete('type'); else u.searchParams.set('type', type);
+        history.replaceState(null, '', u);
+      }
+      run();
+    }
+    chips.forEach((c) => c.addEventListener('click', () => setType(c.dataset.type!)));
+    input.addEventListener('input', run);
+    const params = new URLSearchParams(location.search);
+    if (params.get('q')) input.value = params.get('q')!;
+    setType(params.get('type') ?? (location.hash ? location.hash.slice(1) : 'all'), false);
+  </script>
+</Base>

@@ -1,10 +1,10 @@
 ---
 import { tel, initials, cleanUrl } from '../lib/util';
-interface Props { p: { name: string; role?: string; company?: string; designation?: string; email?: string; phone?: string; website?: string; photo?: string } }
-const { p } = Astro.props;
+interface Props { p: { name: string; role?: string; company?: string; designation?: string; email?: string; phone?: string; website?: string; photo?: string }; compact?: boolean }
+const { p, compact = false } = Astro.props;
 const search = [p.name, p.role, p.company, p.designation].filter(Boolean).join(' ').toLowerCase();
 ---
-<article class="card person reveal" data-search={search}>
+<article class={`card person reveal ${compact ? 'compact' : ''}`} data-search={search}>
   <div class="photo">
     {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" /> : <div class="ph" aria-hidden="true">{initials(p.name)}</div>}
   </div>
