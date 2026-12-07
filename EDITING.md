@@ -1,5 +1,7 @@
 # How to update the Charlotte Crown website
 
+Live site: https://charlotte-crown.netlify.app (Netlify project `charlotte-crown`).
+
 Every change to the website is made **here on GitHub**. When a change is saved (committed) to the
 `main` branch, Netlify rebuilds the site and it is live in about a minute. There is no separate
 website editor to log in to.
