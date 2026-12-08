@@ -8,9 +8,8 @@ import about from '../data/about.json';
 import board from '../data/board.json';
 import faq from '../data/faq.json';
 import testimonials from '../data/testimonials.json';
-import agents from '../data/agents.json';
-import los from '../data/loan-officers.json';
-import pros from '../data/service-pros.json';
+import members from '../data/members.json';
+import categories from '../data/member-categories.json';
 import committees from '../data/committees.json';
 import { allEvents, fmt, timeRange } from '../lib/events';
 
@@ -20,7 +19,9 @@ const eventData = events.map((e) => ({
   title: e.data.title, url: `/events/${e.id}/`, start: e.data.start.getTime(), end: (e.data.end ?? e.data.start).getTime(),
   when: `${fmt.long(e.data.start)} · ${timeRange(e)}`, where: e.data.venue ?? '', register: e.data.registerUrl ?? '', registerLabel: e.data.registerLabel ?? 'Register',
 }));
-const memberCount = new Set([...agents, ...los, ...pros].map((p) => p.name)).size;
+const memberCount = members.length;
+const countOf = (id: string) => members.filter((m) => m.categories.includes(id)).length;
+const catChips = categories.filter((c) => countOf(c.id) > 0);
 const benefitsPreview = about.benefits.slice(0, 6);
 ---
 <Base>
@@ -68,9 +69,9 @@ const benefitsPreview = about.benefits.slice(0, 6);
       <div class="wrap inner">
         <div>
           <h2><span class="serif">Find a Realtist®</span>Work with Charlotte Crown professionals</h2>
-          <p>Search our directory of real estate agents, mortgage loan officers and service professionals — all members committed to the NAREB Code of Professional Responsibility.</p>
+          <p>Search our directory of real estate agents and brokers, mortgage lenders, attorneys, contractors, insurance, title and investors, and service professionals — all members committed to the NAREB Code of Professional Responsibility.</p>
           <div class="btn-row">
-            <a class="btn btn-gold" href="/members/real-estate-agents/">Search the directory</a>
+            <a class="btn btn-gold" href="/members/">Search the directory</a>
             <a class="btn btn-light" href="/membership/benefits/">Why become a member</a>
           </div>
         </div>
@@ -126,9 +127,9 @@ const benefitsPreview = about.benefits.slice(0, 6);
 
   <section class="section dark tight">
     <div class="wrap stats">
-      <div class="stat"><b data-count={agents.length}>{agents.length}</b><span>Real estate agents</span></div>
-      <div class="stat"><b data-count={los.length}>{los.length}</b><span>Loan officers</span></div>
-      <div class="stat"><b data-count={pros.length}>{pros.length}</b><span>Service pros</span></div>
+      <div class="stat"><b>{memberCount}</b><span>Members</span></div>
+      <div class="stat"><b>{countOf('real-estate')}</b><span>Agents &amp; brokers</span></div>
+      <div class="stat"><b>{countOf('mortgage')}</b><span>Mortgage lenders</span></div>
       <div class="stat"><b data-count={committees.length}>{committees.length}</b><span>Committees</span></div>
     </div>
   </section>
@@ -188,15 +189,13 @@ const benefitsPreview = about.benefits.slice(0, 6);
         <span class="eyebrow">Find a Realtist®</span>
         <h2>Looking for a trusted real estate professional?</h2>
         <p class="lead">Search Charlotte Crown's member directory by name, company or specialty.</p>
-        <form action="/members/real-estate-agents/" method="get" class="search" style="max-width:none;margin-bottom:18px">
+        <form action="/members/" method="get" class="search" style="max-width:none;margin-bottom:18px">
           <Icon name="search" />
           <label class="sr-only" for="home-q">Search members</label>
-          <input id="home-q" type="search" name="q" placeholder="Search agents by name or company" />
+          <input id="home-q" type="search" name="q" placeholder="Search members by name or company" />
         </form>
         <div class="btn-row">
-          <a class="btn btn-outline btn-sm" href="/members/real-estate-agents/">Agents</a>
-          <a class="btn btn-outline btn-sm" href="/members/mortgage-loan-officers/">Loan officers</a>
-          <a class="btn btn-outline btn-sm" href="/members/service-professionals/">Service pros</a>
+          {catChips.map((c) => <a class="btn btn-outline btn-sm" href={`/members/?type=${c.id}`}>{c.short}</a>)}
         </div>
       </div>
       <div class="media reveal">

@@ -22,7 +22,12 @@ const checkImage = (file, where) => {
   if (!fs.existsSync(path.join(pub, file))) fail(`${where}: image "${file}" not found. Upload it to public${path.dirname(file)}/`);
 };
 
-for (const f of ['board.json', 'agents.json', 'loan-officers.json', 'service-pros.json']) {
+const catIds = new Set((data['member-categories.json'] ?? []).map((c) => c.id));
+(data['members.json'] ?? []).forEach((p, i) => {
+  if (!Array.isArray(p.categories) || !p.categories.length) fail(`src/data/members.json (${p.name ?? '#' + (i + 1)}): needs "categories", e.g. ["real-estate"]`);
+  else p.categories.forEach((c) => { if (!catIds.has(c)) fail(`src/data/members.json (${p.name}): unknown category "${c}". Use one of: ${[...catIds].join(', ')}`); });
+});
+for (const f of ['board.json', 'members.json']) {
   (data[f] ?? []).forEach((p, i) => {
     if (!p.name) fail(`src/data/${f} entry #${i + 1} has no "name"`);
     checkImage(p.photo, `src/data/${f} (${p.name})`);

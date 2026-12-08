@@ -39,9 +39,8 @@ and the live site **stays on the last good version**. Netlify's deploy log says 
 | Phone, email, address, social links, Join form link, header buttons | `src/data/site.json` |
 | Menu (navigation) | `src/data/nav.json` |
 | Executive board | `src/data/board.json` |
-| Real estate agents directory | `src/data/agents.json` |
-| Mortgage loan officers directory | `src/data/loan-officers.json` |
-| Service professionals directory | `src/data/service-pros.json` |
+| Member directory (everyone, all professions) | `src/data/members.json` |
+| Profession groups (names, order, descriptions) | `src/data/member-categories.json` |
 | Committees and chairs | `src/data/committees.json` |
 | Mission, purpose, member benefits | `src/data/about.json` |
 | Sponsors (logos, pages) | `src/data/sponsors.json` |
@@ -69,8 +68,14 @@ loses its Register button, and the home page countdown moves to the next one —
 Each person in a directory file looks like this:
 
 ```json
-{ "name": "Jane Doe", "designation": "Realtist® / Broker / Realtor® NC", "company": "Example Realty", "phone": "704-555-0100", "email": "jane@example.com", "website": "https://example.com", "photo": "/images/people/jane-doe.png" },
+{"name": "Jane Doe", "categories": ["real-estate"], "designation": "Real Estate Broker", "company": "Example Realty", "phone": "704-555-0100", "email": "jane@example.com", "website": "https://example.com", "photo": "/images/people/jane-doe.png", "sortName": "Doe"},
 ```
+
+- **categories** decides which section(s) of the Members page the person appears in. Use one or more of:
+  `real-estate`, `mortgage`, `service`, `attorney`, `contractor`, `insurance`, `title-investor`.
+  Example for a broker who is also a contractor: `["real-estate", "contractor"]`.
+- **sortName** is the last name, used to sort A–Z.
+- The board (`board.json`) is separate: people on the board are listed in both files.
 
 - Every entry is wrapped in `{ }` and separated from the next one by a **comma**. The last entry has no comma after it.
 - Leave a field empty with `""` if you don't have it. No photo? Use `"photo": ""` and the card shows their initials.

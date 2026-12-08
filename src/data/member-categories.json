@@ -1,0 +1,9 @@
+[
+  { "id": "real-estate", "label": "Real Estate Agents & Brokers", "short": "Real Estate", "blurb": "Realtist® agents, brokers and brokers-in-charge across the Carolinas." },
+  { "id": "mortgage", "label": "Mortgage Lenders & Brokers", "short": "Mortgage", "blurb": "Loan officers and lenders who help buyers finance their homes." },
+  { "id": "service", "label": "Service Professionals", "short": "Service Pros", "blurb": "Photographers, notaries, inspectors, credit counselors and more." },
+  { "id": "attorney", "label": "Attorneys", "short": "Attorneys", "blurb": "Real estate attorneys." },
+  { "id": "contractor", "label": "Contractors", "short": "Contractors", "blurb": "General contractors and builders." },
+  { "id": "insurance", "label": "Insurance", "short": "Insurance", "blurb": "Home and property insurance agents." },
+  { "id": "title-investor", "label": "Title & Investors", "short": "Title & Investors", "blurb": "Title professionals and real estate investors." }
+]
