@@ -11,12 +11,12 @@ import testimonials from '../data/testimonials.json';
 import members from '../data/members.json';
 import categories from '../data/member-categories.json';
 import committees from '../data/committees.json';
-import { allEvents, fmt, timeRange } from '../lib/events';
+import { allEvents, endMs, fmt, timeRange } from '../lib/events';
 
 const events = await allEvents();
 const featured = [...events].reverse()[0];
 const eventData = events.map((e) => ({
-  title: e.data.title, url: `/events/${e.id}/`, start: e.data.start.getTime(), end: (e.data.end ?? e.data.start).getTime(),
+  title: e.data.title, url: `/events/${e.id}/`, start: e.data.start.getTime(), end: endMs(e),
   when: `${fmt.long(e.data.start)} · ${timeRange(e)}`, where: e.data.venue ?? '', register: e.data.registerUrl ?? '', registerLabel: e.data.registerLabel ?? 'Register',
 }));
 const memberCount = members.length;
@@ -48,7 +48,7 @@ const benefitsPreview = about.benefits.slice(0, 6);
       </div>
     </div>
     {featured && (
-      <div class="hero-slide" id="featured-slide" data-featured-end={(featured.data.end ?? featured.data.start).getTime()}>
+      <div class="hero-slide" id="featured-slide" data-featured-end={endMs(featured)}>
         <div class="bg" style="background-image:url('/images/brand/charlotte-cover.jpg')"></div>
         <div class="wrap inner">
           <div>

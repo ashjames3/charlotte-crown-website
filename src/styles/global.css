@@ -213,6 +213,9 @@ p { margin: 0 0 1em; }
 .event-row.past .date-block { background: #8b93a7; }
 .tag { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 99px; background: var(--sky); color: var(--royal); margin-left: 8px; vertical-align: middle; }
 @media (max-width: 720px) { .event-row { grid-template-columns: 70px 1fr; } .event-row .actions { grid-column: 1 / -1; flex-direction: row; } }
+.event-row.has-flyer { grid-template-columns: 92px 190px 1fr auto; }
+.flyer-thumb img { display: block; width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+@media (max-width: 1000px) { .event-row.has-flyer { grid-template-columns: 70px 1fr; } .has-flyer .flyer-thumb { grid-column: 1 / -1; order: -1; max-width: 340px; margin: 0 auto; } .has-flyer .actions { grid-column: 1 / -1; flex-direction: row; } }
 .empty-note { text-align: center; padding: 40px; border: 2px dashed var(--sky-2); border-radius: var(--radius); color: var(--muted); }
 
 /* People */

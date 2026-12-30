@@ -9,10 +9,13 @@ export async function allEvents() {
   return list.sort((a, b) => a.data.start.getTime() - b.data.start.getTime());
 }
 
+// No end time given? Keep the event listed as upcoming for 3 hours after it starts.
+export const endMs = (e: EventEntry) => e.data.end?.getTime() ?? e.data.start.getTime() + 3 * 60 * 60 * 1000;
+
 // Upcoming is decided again in the browser (see EventCard / countdown scripts),
 // so the site never needs a rebuild just because a date passed.
 export function isPast(e: EventEntry, now = new Date()) {
-  return (e.data.end ?? e.data.start).getTime() < now.getTime();
+  return endMs(e) < now.getTime();
 }
 
 export const fmt = {
